@@ -42,7 +42,7 @@ assert(getDistance("vvvvvv") === 35);
 const fullInput = getInput();
 console.log("full distance", getDistance(fullInput));
 
-function rearrange2(program) {
+function rearrange(program) {
   const programInstructions = [...program];
   const updatedProgram = [];
   const orderedColors = [..."roygbv"];
@@ -66,15 +66,15 @@ function rearrange2(program) {
   return updatedProgram.join("");
 }
 
-let result = rearrange2("rybryb");
+let result = rearrange("rybryb");
 console.log(`rybryb becomes ${result}`);
 assert(result === "rrbbyy");
 
-result = rearrange2("vrvbvg");
+result = rearrange("vrvbvg");
 console.log(`vrvbvg becomes ${result}`);
 assert(result === "rvvvbg");
 
-const updatedProgram = rearrange2(fullInput);
+const updatedProgram = rearrange(fullInput);
 const distanceOfUpdated = getDistance(updatedProgram);
 
 console.log(`distance of updated program: ${distanceOfUpdated}`);
